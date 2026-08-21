@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Importación de los componentes de control de JavaFX (botones, tablas, campos de texto, etc.) -->
+<?import javafx.scene.control.*?>
+<!-- Importación de los layouts o contenedores (VBox, HBox, GridPane) que estructuran la interfaz -->
+<?import javafx.scene.layout.*?>
+<!-- Importación para manejar márgenes y espaciados internos (Padding) -->
+<?import javafx.geometry.Insets?>
+
+<!--
+    VBox: Contenedor principal que organiza sus elementos hijos verticalmente (uno abajo de otro).
+    fx:controller: CONECTA ESTA VISTA CON JAVA. Apunta a la clase que controlará la lógica de estos componentes.
+-->
+<VBox spacing="10" alignment="CENTER" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="edu.utng.controller.UsuarioController">
+
+    <!-- padding: Agrega un margen interno de 15 píxeles alrededor de todo el contenido del VBox -->
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <!--
+        GridPane: Contenedor en forma de cuadrícula (matriz de filas y columnas). Ideal para formularios.
+    -->
+    <GridPane hgap="10" vgap="10">
+        <!-- Fila 0: Nombre -->
+        <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <!-- Fila 1: Correo -->
+        <Label text="Correo:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtCorreo" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <!-- Fila 2: Teléfono -->
+        <Label text="Teléfono:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtTelefono" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <!-- HBox: Contenedor que organiza los botones de forma horizontal (uno al lado del otro) -->
+    <HBox spacing="10" alignment="CENTER">
+        <!--
+            onAction="#nombreMetodo": Al presionar el botón, JavaFX buscará y ejecutará
+            un método público (o anotado con @FXML) con ese nombre exacto en tu Controlador.
+        -->
+        <Button text="Guardar" fx:id="btnGuardar" onAction="#guardarUsuario"/>
+        <Button text="Modificar" fx:id="btnModificar" onAction="#modificarUsuario"/>
+        <Button text="Eliminar" fx:id="btnEliminar" onAction="#eliminarUsuario"/>
+        <Button text="Limpiar" fx:id="btnLimpiar" onAction="#limpiarCampos"/>
+    </HBox>
+
+    <!--
+        TableView: Tabla para mostrar la lista de registros de la base de datos.
+        VBox.vgrow="ALWAYS": Obliga a la tabla a expandirse verticalmente y ocupar todo el espacio
+        restante disponible en la ventana cuando el usuario la haga más grande.
+    -->
+    <TableView fx:id="tblUsuarios" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150"/>
+            <TableColumn fx:id="colCorreo" text="Correo" prefWidth="180"/>
+            <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="120"/>
+        </columns>
+    </TableView>
+</VBox>
